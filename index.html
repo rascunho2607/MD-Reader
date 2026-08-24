@@ -651,6 +651,309 @@
       transform: translate(-50%, 0);
     }
 
+    .history-tools {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-solid);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .search-box {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      outline: none;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+
+    .history-filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+    }
+
+    .history-filters button {
+      min-height: 38px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 720;
+      cursor: pointer;
+    }
+
+    .history-filters button.active {
+      background: var(--surface-solid);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .history-card {
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface-solid);
+      overflow: hidden;
+    }
+
+    .history-open {
+      width: 100%;
+      padding: 14px 14px 10px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .history-card:active {
+      transform: scale(.995);
+    }
+
+    .history-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .history-title {
+      min-width: 0;
+      flex: 1 1 auto;
+      font-size: 15px;
+      font-weight: 760;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-star {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .history-star.on { color: var(--primary); }
+
+    .history-preview {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.42;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .history-meta {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .history-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    .history-actions button {
+      min-height: 42px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 720;
+      cursor: pointer;
+    }
+
+    .history-actions button:last-child { border-right: 0; }
+    .history-actions button:active { background: var(--surface-soft); }
+    .history-actions .danger { color: #d92d20; }
+    html[data-theme="dark"] .history-actions .danger { color: #ff8a80; }
+
+    .history-empty {
+      padding: 34px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .field-label {
+      display: block;
+      margin: 0 0 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 720;
+    }
+
+    .text-input,
+    .editor-textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      outline: none;
+      background: var(--code-bg);
+      color: var(--text);
+    }
+
+    .text-input {
+      min-height: 46px;
+      padding: 0 13px;
+      font-size: 15px;
+    }
+
+    .editor-textarea {
+      min-height: 280px;
+      padding: 14px;
+      resize: vertical;
+      font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .text-input:focus,
+    .editor-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+
+    .settings-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .settings-card-copy {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .settings-card-title {
+      font-size: 14px;
+      font-weight: 760;
+      line-height: 1.25;
+    }
+
+    .settings-card-desc {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .switch {
+      position: relative;
+      flex: 0 0 auto;
+      width: 50px;
+      height: 30px;
+    }
+
+    .switch input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--line);
+      transition: background .18s ease;
+      cursor: pointer;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,.16);
+      transition: transform .18s ease;
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--primary);
+    }
+
+    .switch input:checked + .switch-track::after {
+      transform: translateX(20px);
+    }
+
+    html[data-theme="dark"] .switch input:checked + .switch-track {
+      background: #f4f4f4;
+    }
+
+    html[data-theme="dark"] .switch input:checked + .switch-track::after {
+      background: #090909;
+    }
+
+    .danger-btn {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid color-mix(in srgb, #d92d20 34%, var(--line));
+      border-radius: 14px;
+      background: transparent;
+      color: #d92d20;
+      font-weight: 760;
+      cursor: pointer;
+    }
+
+    html[data-theme="dark"] .danger-btn { color: #ff8a80; }
+
+    .reader-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 4px;
+    }
+
+    .mini-action {
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 720;
+      cursor: pointer;
+    }
+
+    .mini-action.active {
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 40%, var(--line));
+      background: var(--primary-soft);
+    }
+
     input[type="file"] { display: none; }
 
     @media (min-width: 760px) {
@@ -719,6 +1022,13 @@
             </svg>
           </button>
 
+          <button class="icon-btn" id="historyButton" aria-label="Abrir histórico" title="Histórico">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5.2 7.1A8 8 0 1 1 4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M5.2 3.9v3.2H2M12 7.5V12l3 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
           <button class="icon-btn" id="settingsButton" aria-label="Ajustes de leitura" title="Ajustes">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M4 7h10M18 7h2M4 17h3M11 17h9M14 4v6M8 14v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -760,6 +1070,10 @@
               <path d="M14 4v4h4" stroke="currentColor" stroke-width="1.8"/>
             </svg>
             <span id="fileName">documento.md</span>
+          </div>
+          <div class="reader-actions">
+            <button class="mini-action" id="favoriteCurrentButton" type="button" hidden>☆ Favoritar</button>
+            <button class="mini-action" id="editCurrentButton" type="button" hidden>Editar</button>
           </div>
         </div>
 
@@ -822,6 +1136,71 @@
           <button type="button" data-width="760">Padrão</button>
           <button type="button" data-width="900">Ampla</button>
         </div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-label">Privacidade</div>
+        <div class="settings-card">
+          <div class="settings-card-copy">
+            <div class="settings-card-title">Não salvar nada</div>
+            <div class="settings-card-desc">Modo privado. Não grava histórico nem preferências no localStorage enquanto estiver ativado.</div>
+          </div>
+          <label class="switch" aria-label="Não salvar nada">
+            <input type="checkbox" id="privateModeToggle">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-label">Dados locais</div>
+        <button class="danger-btn" id="clearStorageButton" type="button">Apagar todos os dados da aplicação</button>
+        <div class="settings-card-desc" style="margin-top:8px">Remove histórico, favoritos e preferências salvas por este leitor neste navegador.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="historySheet" aria-modal="true" role="dialog" aria-label="Histórico">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">Histórico</div>
+      <button class="icon-btn close-sheet" aria-label="Fechar histórico">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sheet-content" style="padding:0">
+      <div class="history-tools">
+        <input class="search-box" id="historySearch" type="search" placeholder="Buscar no histórico" autocomplete="off">
+        <div class="history-filters" id="historyFilters">
+          <button type="button" data-history-filter="all" class="active">Todos</button>
+          <button type="button" data-history-filter="favorites">★ Favoritos</button>
+        </div>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="editorSheet" aria-modal="true" role="dialog" aria-label="Editar Markdown">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">Editar Markdown</div>
+      <button class="icon-btn close-sheet" aria-label="Fechar editor">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sheet-content">
+      <div class="settings-row" style="padding-top:8px">
+        <label class="field-label" for="editorTitle">Nome</label>
+        <input class="text-input" id="editorTitle" maxlength="160" autocomplete="off">
+      </div>
+      <div class="settings-row" style="border-bottom:0">
+        <label class="field-label" for="editorContent">Markdown</label>
+        <textarea class="editor-textarea" id="editorContent" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+        <button class="primary-btn" id="saveEditButton" type="button" style="width:100%;min-height:50px;margin-top:10px">Salvar alterações</button>
       </div>
     </div>
   </section>
@@ -886,8 +1265,11 @@
         topTitle: document.getElementById('topTitle'),
         topSubtitle: document.getElementById('topSubtitle'),
         tocButton: document.getElementById('tocButton'),
+        historyButton: document.getElementById('historyButton'),
         settingsButton: document.getElementById('settingsButton'),
         tocSheet: document.getElementById('tocSheet'),
+        historySheet: document.getElementById('historySheet'),
+        editorSheet: document.getElementById('editorSheet'),
         settingsSheet: document.getElementById('settingsSheet'),
         sheetBackdrop: document.getElementById('sheetBackdrop'),
         tocContent: document.getElementById('tocContent'),
@@ -899,20 +1281,41 @@
         fontDown: document.getElementById('fontDown'),
         fontUp: document.getElementById('fontUp'),
         fontSizeLabel: document.getElementById('fontSizeLabel'),
-        themeColorMeta: document.getElementById('themeColorMeta')
+        themeColorMeta: document.getElementById('themeColorMeta'),
+        historySearch: document.getElementById('historySearch'),
+        historyFilters: document.getElementById('historyFilters'),
+        historyList: document.getElementById('historyList'),
+        favoriteCurrentButton: document.getElementById('favoriteCurrentButton'),
+        editCurrentButton: document.getElementById('editCurrentButton'),
+        editorTitle: document.getElementById('editorTitle'),
+        editorContent: document.getElementById('editorContent'),
+        saveEditButton: document.getElementById('saveEditButton'),
+        privateModeToggle: document.getElementById('privateModeToggle'),
+        clearStorageButton: document.getElementById('clearStorageButton')
       };
 
       const storageKey = 'md-reader-settings-v1';
+      const historyKey = 'md-reader-history-v1';
+      const appStoragePrefix = 'md-reader-';
+
       const state = {
         themeChoice: 'system',
         fontSize: 18,
         width: 760,
-        hasDocument: false
+        hasDocument: false,
+        privateMode: sessionStorage.getItem('md-reader-private-session') === '1',
+        history: [],
+        historyFilter: 'all',
+        currentEntryId: null,
+        currentSource: '',
+        currentName: '',
+        editorEntryId: null
       };
 
       const sysDark = window.matchMedia('(prefers-color-scheme: dark)');
 
       function loadSettings() {
+        if (state.privateMode) return;
         try {
           const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
           if (['system','light','dark'].includes(saved.themeChoice)) state.themeChoice = saved.themeChoice;
@@ -922,6 +1325,7 @@
       }
 
       function saveSettings() {
+        if (state.privateMode) return;
         try {
           localStorage.setItem(storageKey, JSON.stringify({
             themeChoice: state.themeChoice,
@@ -929,6 +1333,118 @@
             width: state.width
           }));
         } catch (_) {}
+      }
+
+      function loadHistory() {
+        if (state.privateMode) {
+          state.history = [];
+          return;
+        }
+        try {
+          const parsed = JSON.parse(localStorage.getItem(historyKey) || '[]');
+          state.history = Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          state.history = [];
+        }
+      }
+
+      function saveHistory() {
+        if (state.privateMode) return true;
+        try {
+          localStorage.setItem(historyKey, JSON.stringify(state.history));
+          return true;
+        } catch (err) {
+          console.error(err);
+          toast('O armazenamento local ficou sem espaço.');
+          return false;
+        }
+      }
+
+      function clearAppLocalStorage() {
+        try {
+          for (let i = localStorage.length - 1; i >= 0; i--) {
+            const key = localStorage.key(i);
+            if (key && key.startsWith(appStoragePrefix)) localStorage.removeItem(key);
+          }
+        } catch (_) {}
+        state.history = [];
+        state.currentEntryId = null;
+        renderHistory();
+        updateCurrentActions();
+      }
+
+      function makeId() {
+        if (crypto?.randomUUID) return crypto.randomUUID();
+        return `md-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      }
+
+      function cleanDisplayName(name) {
+        return (name || 'Markdown').replace(/\.(md|markdown)$/i, '') || 'Markdown';
+      }
+
+      function contentFingerprint(content) {
+        let hash = 2166136261;
+        for (let i = 0; i < content.length; i++) {
+          hash ^= content.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return (hash >>> 0).toString(36) + ':' + content.length;
+      }
+
+      function upsertHistory(source, name, content) {
+        if (state.privateMode) {
+          state.currentEntryId = null;
+          updateCurrentActions();
+          return null;
+        }
+
+        const now = Date.now();
+        const fingerprint = contentFingerprint(content);
+        let entry = state.history.find(item =>
+          item.fingerprint === fingerprint &&
+          (item.originalName || item.title) === (name || 'Markdown colado')
+        );
+
+        if (entry) {
+          entry.lastOpenedAt = now;
+          entry.updatedAt = entry.updatedAt || now;
+        } else {
+          entry = {
+            id: makeId(),
+            title: cleanDisplayName(name || 'Markdown colado'),
+            originalName: name || 'Markdown colado',
+            content,
+            fingerprint,
+            favorite: false,
+            source,
+            createdAt: now,
+            updatedAt: now,
+            lastOpenedAt: now
+          };
+          state.history.unshift(entry);
+        }
+
+        state.currentEntryId = entry.id;
+        saveHistory();
+        renderHistory();
+        updateCurrentActions();
+        return entry;
+      }
+
+      function getCurrentEntry() {
+        return state.history.find(item => item.id === state.currentEntryId) || null;
+      }
+
+      function updateCurrentActions() {
+        const entry = getCurrentEntry();
+        const visible = !!entry && !state.privateMode;
+        el.favoriteCurrentButton.hidden = !visible;
+        el.editCurrentButton.hidden = !visible;
+
+        if (entry) {
+          el.favoriteCurrentButton.textContent = entry.favorite ? '★ Favorito' : '☆ Favoritar';
+          el.favoriteCurrentButton.classList.toggle('active', !!entry.favorite);
+        }
       }
 
       function resolvedTheme() {
@@ -950,6 +1466,8 @@
         [...el.widthSegment.querySelectorAll('button')].forEach(btn => {
           btn.classList.toggle('active', Number(btn.dataset.width) === state.width);
         });
+
+        el.privateModeToggle.checked = state.privateMode;
       }
 
       function toast(message) {
@@ -1062,7 +1580,203 @@
         });
       }
 
-      function renderMarkdown(source, name) {
+      function formatRelativeTime(timestamp) {
+        const diff = Math.max(0, Date.now() - (timestamp || 0));
+        const minute = 60_000;
+        const hour = 60 * minute;
+        const day = 24 * hour;
+
+        if (diff < minute) return 'agora';
+        if (diff < hour) return `há ${Math.floor(diff / minute)} min`;
+        if (diff < day) return `há ${Math.floor(diff / hour)} h`;
+        if (diff < 7 * day) return `há ${Math.floor(diff / day)} d`;
+
+        try {
+          return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short' }).format(timestamp);
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function previewText(markdown) {
+        return markdown
+          .replace(/```[\s\S]*?```/g, ' ')
+          .replace(/[#>*_`~\[\]\(\)!-]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 180);
+      }
+
+      function renderHistory() {
+        if (!el.historyList) return;
+
+        const query = (el.historySearch?.value || '').trim().toLowerCase();
+        let items = [...state.history].sort((a, b) => (b.lastOpenedAt || b.updatedAt || 0) - (a.lastOpenedAt || a.updatedAt || 0));
+
+        if (state.historyFilter === 'favorites') items = items.filter(item => item.favorite);
+        if (query) {
+          items = items.filter(item =>
+            `${item.title || ''} ${item.originalName || ''} ${item.content || ''}`.toLowerCase().includes(query)
+          );
+        }
+
+        if (state.privateMode) {
+          el.historyList.innerHTML = '<div class="history-empty"><strong>Modo privado ativo.</strong><br>Nada é salvo no histórico enquanto essa opção estiver ligada.</div>';
+          return;
+        }
+
+        if (!items.length) {
+          el.historyList.innerHTML = state.history.length
+            ? '<div class="history-empty">Nenhum item encontrado.</div>'
+            : '<div class="history-empty"><strong>Seu histórico está vazio.</strong><br>Abra ou cole um Markdown e ele aparecerá aqui.</div>';
+          return;
+        }
+
+        el.historyList.innerHTML = '';
+
+        items.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'history-card';
+
+          const open = document.createElement('button');
+          open.type = 'button';
+          open.className = 'history-open';
+          open.dataset.action = 'open';
+          open.dataset.id = item.id;
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'history-title-row';
+
+          const title = document.createElement('div');
+          title.className = 'history-title';
+          title.textContent = item.title || cleanDisplayName(item.originalName);
+
+          const star = document.createElement('span');
+          star.className = `history-star${item.favorite ? ' on' : ''}`;
+          star.textContent = item.favorite ? '★' : '☆';
+          star.setAttribute('aria-hidden', 'true');
+
+          titleRow.append(title, star);
+
+          const preview = document.createElement('div');
+          preview.className = 'history-preview';
+          preview.textContent = previewText(item.content) || 'Markdown sem texto de prévia';
+
+          const meta = document.createElement('div');
+          meta.className = 'history-meta';
+          const sourceLabel = item.source === 'file' ? 'Arquivo' : 'Colado';
+          meta.textContent = `${sourceLabel} · ${formatRelativeTime(item.lastOpenedAt || item.updatedAt)}`;
+
+          open.append(titleRow, preview, meta);
+
+          const actions = document.createElement('div');
+          actions.className = 'history-actions';
+
+          const fav = document.createElement('button');
+          fav.type = 'button';
+          fav.dataset.action = 'favorite';
+          fav.dataset.id = item.id;
+          fav.textContent = item.favorite ? '★ Favorito' : '☆ Favoritar';
+
+          const edit = document.createElement('button');
+          edit.type = 'button';
+          edit.dataset.action = 'edit';
+          edit.dataset.id = item.id;
+          edit.textContent = 'Editar';
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.dataset.action = 'delete';
+          del.dataset.id = item.id;
+          del.className = 'danger';
+          del.textContent = 'Excluir';
+
+          actions.append(fav, edit, del);
+          card.append(open, actions);
+          el.historyList.appendChild(card);
+        });
+      }
+
+      function openHistoryEntry(id) {
+        const entry = state.history.find(item => item.id === id);
+        if (!entry) return;
+
+        entry.lastOpenedAt = Date.now();
+        state.currentEntryId = entry.id;
+        saveHistory();
+        closeSheets();
+        renderMarkdown(entry.content, entry.title, { persist: false, existingId: entry.id, source: entry.source });
+        renderHistory();
+      }
+
+      function toggleFavorite(id) {
+        const entry = state.history.find(item => item.id === id);
+        if (!entry) return;
+
+        entry.favorite = !entry.favorite;
+        entry.updatedAt = Date.now();
+        saveHistory();
+        renderHistory();
+        updateCurrentActions();
+        toast(entry.favorite ? 'Adicionado aos favoritos.' : 'Removido dos favoritos.');
+      }
+
+      function openEditor(id) {
+        const entry = state.history.find(item => item.id === id);
+        if (!entry) return;
+
+        state.editorEntryId = id;
+        el.editorTitle.value = entry.title || cleanDisplayName(entry.originalName);
+        el.editorContent.value = entry.content || '';
+        openSheet(el.editorSheet);
+        setTimeout(() => el.editorTitle.focus(), 200);
+      }
+
+      function saveEditor() {
+        const entry = state.history.find(item => item.id === state.editorEntryId);
+        if (!entry) return;
+
+        const title = el.editorTitle.value.trim() || 'Markdown';
+        const content = el.editorContent.value;
+        if (!content.trim()) {
+          toast('O Markdown não pode ficar vazio.');
+          el.editorContent.focus();
+          return;
+        }
+
+        entry.title = title;
+        entry.content = content;
+        entry.fingerprint = contentFingerprint(content);
+        entry.updatedAt = Date.now();
+        entry.lastOpenedAt = Date.now();
+        saveHistory();
+
+        if (state.currentEntryId === entry.id) {
+          renderMarkdown(entry.content, entry.title, { persist: false, existingId: entry.id, source: entry.source });
+        }
+
+        closeSheets();
+        renderHistory();
+        toast('Alterações salvas.');
+      }
+
+      function deleteHistoryEntry(id) {
+        const entry = state.history.find(item => item.id === id);
+        if (!entry) return;
+
+        const confirmed = window.confirm(`Excluir “${entry.title || 'Markdown'}” do histórico?`);
+        if (!confirmed) return;
+
+        state.history = state.history.filter(item => item.id !== id);
+        if (state.currentEntryId === id) state.currentEntryId = null;
+        saveHistory();
+        renderHistory();
+        updateCurrentActions();
+        toast('Item excluído.');
+      }
+
+      function renderMarkdown(source, name, options = {}) {
+        const { persist = true, source: sourceType = 'paste', existingId = null } = options;
         let rendered;
         if (configureMarked()) {
           rendered = marked.parse(source);
@@ -1099,8 +1813,19 @@
         const shortName = cleanName.replace(/\.(md|markdown)$/i, '') || cleanName;
         el.fileName.textContent = cleanName;
         el.topTitle.textContent = shortName;
-        el.topSubtitle.textContent = 'Markdown aberto';
+        el.topSubtitle.textContent = state.privateMode ? 'Modo privado' : 'Markdown aberto';
         document.title = `${shortName} — MD Reader`;
+
+        state.currentSource = sourceType;
+        state.currentName = cleanName;
+
+        if (existingId) {
+          state.currentEntryId = existingId;
+        } else if (persist) {
+          upsertHistory(sourceType, cleanName, source);
+        } else {
+          updateCurrentActions();
+        }
 
         window.scrollTo({ top: 0, behavior: 'instant' });
         updateProgress();
@@ -1122,7 +1847,7 @@
 
         try {
           const text = await file.text();
-          renderMarkdown(text, file.name);
+          renderMarkdown(text, file.name, { source: 'file' });
         } catch (err) {
           console.error(err);
           toast('Não foi possível abrir este arquivo.');
@@ -1139,6 +1864,8 @@
 
       function closeSheets() {
         el.tocSheet.classList.remove('open');
+        el.historySheet.classList.remove('open');
+        el.editorSheet.classList.remove('open');
         el.settingsSheet.classList.remove('open');
         el.pasteSheet.classList.remove('open');
         el.sheetBackdrop.classList.remove('open');
@@ -1188,14 +1915,85 @@
           return;
         }
         closeSheets();
-        renderMarkdown(text, 'Markdown colado');
+        renderMarkdown(text, 'Markdown colado', { source: 'paste' });
       });
 
       el.fileInput.addEventListener('change', () => readFile(el.fileInput.files?.[0]));
 
       el.tocButton.addEventListener('click', () => openSheet(el.tocSheet));
+
+      el.historyButton.addEventListener('click', () => {
+        renderHistory();
+        openSheet(el.historySheet);
+      });
+
       el.settingsButton.addEventListener('click', () => openSheet(el.settingsSheet));
       el.sheetBackdrop.addEventListener('click', closeSheets);
+
+      el.historySearch.addEventListener('input', renderHistory);
+
+      el.historyFilters.addEventListener('click', e => {
+        const button = e.target.closest('[data-history-filter]');
+        if (!button) return;
+
+        state.historyFilter = button.dataset.historyFilter;
+        [...el.historyFilters.querySelectorAll('button')].forEach(btn => {
+          btn.classList.toggle('active', btn === button);
+        });
+        renderHistory();
+      });
+
+      el.historyList.addEventListener('click', e => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+
+        const { action, id } = target.dataset;
+        if (action === 'open') openHistoryEntry(id);
+        if (action === 'favorite') toggleFavorite(id);
+        if (action === 'edit') openEditor(id);
+        if (action === 'delete') deleteHistoryEntry(id);
+      });
+
+      el.favoriteCurrentButton.addEventListener('click', () => {
+        if (state.currentEntryId) toggleFavorite(state.currentEntryId);
+      });
+
+      el.editCurrentButton.addEventListener('click', () => {
+        if (state.currentEntryId) openEditor(state.currentEntryId);
+      });
+
+      el.saveEditButton.addEventListener('click', saveEditor);
+
+      el.privateModeToggle.addEventListener('change', () => {
+        state.privateMode = el.privateModeToggle.checked;
+
+        if (state.privateMode) {
+          sessionStorage.setItem('md-reader-private-session', '1');
+          clearAppLocalStorage();
+          el.topSubtitle.textContent = state.hasDocument ? 'Modo privado' : 'Leitor de Markdown';
+          toast('Modo privado ativado. O armazenamento local foi limpo.');
+        } else {
+          sessionStorage.removeItem('md-reader-private-session');
+          saveSettings();
+          el.topSubtitle.textContent = state.hasDocument ? 'Markdown aberto' : 'Leitor de Markdown';
+          toast('Salvamento local ativado.');
+        }
+
+        applySettings();
+        renderHistory();
+      });
+
+      el.clearStorageButton.addEventListener('click', () => {
+        const confirmed = window.confirm('Apagar todo o histórico, favoritos e preferências salvas por esta aplicação?');
+        if (!confirmed) return;
+
+        clearAppLocalStorage();
+        state.themeChoice = 'system';
+        state.fontSize = 18;
+        state.width = 760;
+        applySettings();
+        toast('Dados locais apagados.');
+      });
       document.querySelectorAll('.close-sheet').forEach(btn => btn.addEventListener('click', closeSheets));
 
       window.addEventListener('keydown', e => {
@@ -1267,7 +2065,7 @@
       window.addEventListener('resize', updateProgress, { passive: true });
 
       // Pequeno gesto de "puxar para baixo" para fechar sheets no celular.
-      [el.tocSheet, el.settingsSheet].forEach(sheet => {
+      [el.tocSheet, el.historySheet, el.editorSheet, el.settingsSheet, el.pasteSheet].forEach(sheet => {
         let startY = 0;
         sheet.addEventListener('touchstart', e => {
           startY = e.touches[0].clientY;
@@ -1280,7 +2078,10 @@
       });
 
       loadSettings();
+      loadHistory();
       applySettings();
+      renderHistory();
+      updateCurrentActions();
     })();
   </script>
 </body>
