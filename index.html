@@ -988,6 +988,69 @@
         animation-duration: .001ms !important;
       }
     }
+
+    /* Chat-style Markdown: readable typography and responsive, lightly separated tables. */
+    article.markdown { line-height: 1.65; letter-spacing: normal; overflow-wrap: break-word; }
+    article.markdown h1, article.markdown h2, article.markdown h3,
+    article.markdown h4, article.markdown h5, article.markdown h6 {
+      letter-spacing: -.015em; line-height: 1.3; font-weight: 650;
+    }
+    article.markdown h1 { font-size: 1.8em; }
+    article.markdown h2 { font-size: 1.35em; border: 0; padding: 0; margin: 1.65em 0 .65em; }
+    article.markdown h3 { font-size: 1.15em; }
+    article.markdown strong { font-weight: 700; }
+    article.markdown li { margin: .25em 0; }
+    article.markdown pre { white-space: pre; overflow-wrap: normal; word-break: normal; }
+    article.markdown .md-table-scroll {
+      max-width: 100%; overflow-x: auto; margin: 1em 0 1.5em;
+      -webkit-overflow-scrolling: touch;
+    }
+    article.markdown table {
+      display: table; width: 100%; max-width: none; margin: 0; overflow: visible;
+      border-collapse: collapse; font-size: .88em; line-height: 1.5;
+    }
+    article.markdown th, article.markdown td {
+      padding: .7em .75em; border: 0; border-bottom: 1px solid var(--line);
+      white-space: normal; overflow-wrap: break-word; word-break: normal;
+    }
+    article.markdown th:first-child, article.markdown td:first-child { padding-left: .15em; }
+    article.markdown th:last-child, article.markdown td:last-child { padding-right: .15em; }
+    article.markdown th { background: transparent; font-weight: 650; }
+    article.markdown th[align="center"], article.markdown td[align="center"] { text-align: center; }
+    article.markdown th[align="right"], article.markdown td[align="right"] { text-align: right; }
+    article.markdown tbody tr:last-child td { border-bottom: 0; }
+    article.markdown .md-level-low { color: #087b49; }
+    article.markdown .md-level-medium { color: #946000; }
+    article.markdown .md-level-high { color: #b93631; }
+    html[data-theme="dark"] article.markdown .md-level-low { color: #43ca8e; }
+    html[data-theme="dark"] article.markdown .md-level-medium { color: #eab84a; }
+    html[data-theme="dark"] article.markdown .md-level-high { color: #ff7770; }
+    article.markdown .md-task-list { margin: .75em 0 1.5em; }
+    article.markdown .md-task-card {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start;
+      gap: .75em; padding: .9em 0; border-bottom: 1px solid var(--line);
+    }
+    article.markdown .md-task-card:first-child { padding-top: .35em; }
+    article.markdown .md-task-card:last-child { border-bottom: 0; }
+    article.markdown .md-task-index {
+      border-radius: 8px; background: var(--surface-soft); color: var(--text);
+      min-width: 2.3em; padding: .35em .45em; font-size: .78em;
+      font-weight: 700; text-align: center; font-variant-numeric: tabular-nums;
+    }
+    article.markdown .md-task-title { margin: 0 0 .22em; line-height: 1.4; }
+    article.markdown .md-task-description { margin: 0 0 .38em; font-size: .88em; line-height: 1.5; }
+    article.markdown .md-task-rating { display: flex; gap: .45em; align-items: center; font-size: .78em; }
+    article.markdown .md-task-track { display: inline-flex; gap: 3px; }
+    article.markdown .md-task-track > span { width: 1em; height: 4px; border-radius: 2px; background: var(--line); }
+    article.markdown .md-task-track > .is-filled { background: currentColor; }
+    article.markdown .md-task-score { color: var(--muted); font-variant-numeric: tabular-nums; }
+    @media (max-width: 600px) {
+      article.markdown h1 { font-size: 1.65em; }
+      article.markdown h2 { font-size: 1.3em; }
+      article.markdown th, article.markdown td { min-width: 5em; padding: .55em .65em; }
+      article.markdown th:first-child, article.markdown td:first-child { min-width: 3em; }
+    }
+
   </style>
 </head>
 
@@ -1219,7 +1282,7 @@
       <div class="settings-row" style="border-bottom:0;padding-top:8px">
         <textarea
           id="pasteTextarea"
-          placeholder="# Cole seu Markdown aqui..."
+          placeholder="# Cole seu Markdown ou uma resposta do ChatGPT aqui..."
           autocapitalize="off"
           autocomplete="off"
           spellcheck="false"
@@ -1501,6 +1564,165 @@
         return slug;
       }
 
+      function normalizeCopiedMarkdown(source) {
+  const lines = source.replace(/\r\n?/g, '\n').split('\n');
+  const out = [];
+  const marker = /^ {0,3}\|\s*\|\s*$/;
+  const separator = /^ {0,3}\|\s*:?-+:?\s*\|\s*$/;
+  const blank = line => line !== undefined && !line.trim();
+  const numeric = value => /^(?:\*\*)?0*\d{1,3}(?:\*\*)?$/.test(value) ? Number(value.replace(/\*/g, '')) : null;
+  let fence = null;
+  for (let i = 0; i < lines.length;) {
+    const line = lines[i];
+    const fenceMatch = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    if (fence) {
+      out.push(line);
+      if (fenceMatch && fenceMatch[1][0] === fence[0] && fenceMatch[1].length >= fence.length && !fenceMatch[2].trim()) fence = null;
+      i++;
+      continue;
+    }
+    if (fenceMatch) {
+      fence = fenceMatch[1];
+      out.push(line);
+      i++;
+      continue;
+    }
+    if (!marker.test(line) || !separator.test(lines[i + 1] || '')) {
+      out.push(line);
+      i++;
+      continue;
+    }
+    // A copied ChatGPT table can contain one empty one-column table before every cell.
+    // Rebuild only complete numbered tables with an unambiguous row width.
+    const cells = [];
+    let cursor = i;
+    while (marker.test(lines[cursor] || '') && separator.test(lines[cursor + 1] || '')) {
+      let p = cursor + 2;
+      if (!blank(lines[p])) break;
+      while (blank(lines[p])) p++;
+      const value = lines[p];
+      if (!value || /^\s*(?:#{1,6}\s|```|~~~|[>|]|[-*+]\s)/.test(value) || !blank(lines[p + 1]) && p + 1 < lines.length) break;
+      cells.push(value.trim());
+      p++;
+      while (blank(lines[p])) p++;
+      cursor = p;
+    }
+    const width = cells.findIndex(v => numeric(v) === 1);
+    const valid = width >= 2 && width <= 12 && cells.length >= width * 3 &&
+      cells.length % width === 0 &&
+      cells.slice(0, width).every(v => numeric(v) === null) &&
+      cells.every((v, index) => index < width || index % width !== 0 || numeric(v) === index / width);
+    if (!valid) {
+      // Do not partially rewrite malformed or ambiguous sequences.
+      const end = Math.max(i + 1, cursor);
+      out.push(...lines.slice(i, end));
+      i = end;
+      continue;
+    }
+    const escapeCell = value => value.replace(/\\.|[|]/g, token => token === '|' ? '\\|' : token);
+    const row = values => '| ' + values.map(escapeCell).join(' | ') + ' |';
+    out.push(row(cells.slice(0, width)), row(Array(width).fill('---')));
+    for (let start = width; start < cells.length; start += width) out.push(row(cells.slice(start, start + width)));
+    if (cursor < lines.length) out.push('');
+    i = cursor;
+  }
+  return out.join('\n');
+}
+
+      function getTaskCardData(parts) {
+  if (parts.length !== 4 || parts.some(p => p.tagName !== 'P')) return null;
+  const boldOnly = p => p.children.length === 1 && p.firstElementChild.tagName === 'STRONG' &&
+    p.textContent.trim() === p.firstElementChild.textContent.trim();
+  if (!boldOnly(parts[0]) || !boldOnly(parts[1])) return null;
+  const number = parts[0].textContent.trim();
+  const title = parts[1].textContent.trim();
+  const score = parts[3].textContent.trim().match(/^([0-5])\s*\/\s*5$/);
+  if (!/^\d{2}$/.test(number) || !title || !parts[2].textContent.trim() || !score || Number(number) < 1) return null;
+  return { number, score: Number(score[1]) };
+}
+
+      function enhanceMarkdownPresentation() {
+  const root = el.markdownContent;
+  const fold = text => text.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const levels = new Map([
+    ['baixa','low'], ['baixo','low'], ['low','low'], ['baja','low'], ['bajo','low'],
+    ['baixa/media','medium'], ['low/medium','medium'], ['baja/media','medium'],
+    ['media','medium'], ['medio','medium'], ['medium','medium'],
+    ['alta','high'], ['alto','high'], ['high','high'],
+    ['muito alta','high'], ['muito alto','high'], ['very high','high'], ['muy alta','high'], ['muy alto','high']
+  ]);
+  root.querySelectorAll('table').forEach(table => {
+    const headings = Array.from(table.tHead?.rows[0]?.cells || []);
+    table.querySelectorAll('tbody tr').forEach(row => {
+      Array.from(row.cells).forEach((cell, index) => {
+        const heading = fold(headings[index]?.textContent || '');
+        if (!/^(?:dificuldade|difficulty|dificultad|risco(?: de regressao)?|(?:regression )?risk|riesgo(?: de regresion)?)$/.test(heading)) return;
+        const level = levels.get(fold(cell.textContent).replace(/\s*\/\s*/g, '/'));
+        if (level) cell.classList.add('md-level-' + level);
+      });
+    });
+    const wrapper = document.createElement('div');
+    wrapper.className = 'md-table-scroll';
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute('aria-label', 'Tabela Markdown');
+    table.parentNode.insertBefore(wrapper, table);
+    wrapper.appendChild(table);
+    table.querySelectorAll('thead th').forEach(th => th.setAttribute('scope', 'col'));
+  });
+  // Recognize contiguous, explicitly numbered task summaries with a title, description and n/5.
+  // Requiring at least two consecutive cards avoids restyling ordinary paragraphs.
+  const children = Array.from(root.children);
+  for (let i = 0; i + 7 < children.length;) {
+    const cards = [];
+    let previous = null;
+    let j = i;
+    while (j + 3 < children.length) {
+      const parts = children.slice(j, j + 4);
+      const data = getTaskCardData(parts);
+      if (!data || previous !== null && Number(data.number) !== previous + 1) break;
+      cards.push({ parts, ...data });
+      previous = Number(data.number);
+      j += 4;
+    }
+    if (cards.length < 2) { i++; continue; }
+    const group = document.createElement('div');
+    group.className = 'md-task-list';
+    root.insertBefore(group, children[i]);
+    cards.forEach(({ parts, number, score }) => {
+      const card = document.createElement('div');
+      card.className = 'md-task-card';
+      const index = document.createElement('div');
+      index.className = 'md-task-index';
+      index.textContent = number;
+      const body = document.createElement('div');
+      body.className = 'md-task-body';
+      parts[1].classList.add('md-task-title');
+      parts[2].classList.add('md-task-description');
+      const rating = document.createElement('div');
+      rating.className = 'md-task-rating md-level-' + (score <= 2 ? 'low' : score <= 4 ? 'medium' : 'high');
+      const track = document.createElement('span');
+      track.className = 'md-task-track';
+      track.setAttribute('aria-hidden', 'true');
+      for (let step = 1; step <= 5; step++) {
+        const segment = document.createElement('span');
+        if (step <= score) segment.className = 'is-filled';
+        track.appendChild(segment);
+      }
+      const label = document.createElement('span');
+      label.className = 'md-task-score';
+      label.textContent = score + '/5';
+      rating.append(track, label);
+      body.append(parts[1], parts[2], rating);
+      card.append(index, body);
+      group.appendChild(card);
+      parts[0].remove();
+      parts[3].remove();
+    });
+    i = j;
+  }
+}
+
       function configureMarked() {
         if (!window.marked) return false;
         marked.setOptions({
@@ -1777,19 +1999,14 @@
 
       function renderMarkdown(source, name, options = {}) {
         const { persist = true, source: sourceType = 'paste', existingId = null } = options;
-        let rendered;
-        if (configureMarked()) {
-          rendered = marked.parse(source);
-        } else {
-          rendered = fallbackMarkdown(source);
-        }
-
-        const safe = window.DOMPurify
-          ? DOMPurify.sanitize(rendered, {
+        const normalized = normalizeCopiedMarkdown(source);
+        // Never insert unsanitized parser output if a CDN dependency is unavailable.
+        const safe = window.DOMPurify && configureMarked()
+          ? DOMPurify.sanitize(marked.parse(normalized), {
               USE_PROFILES: { html: true },
               ADD_ATTR: ['target', 'rel']
             })
-          : rendered;
+          : fallbackMarkdown(normalized);
 
         el.markdownContent.innerHTML = safe;
 
@@ -1801,6 +2018,7 @@
           }
         });
 
+        enhanceMarkdownPresentation();
         enhanceCodeBlocks();
         buildToc();
 
