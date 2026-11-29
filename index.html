@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="format-detection" content="telephone=no" />
   <title>MD Reader</title>
+  <meta name="app-version" content="1.1.0" />
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
@@ -141,6 +142,29 @@
     }
 
     .brand-copy { min-width: 0; }
+    .brand-details {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-top: 3px;
+      min-width: 0;
+    }
+    .app-version {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .brand-details .brand-subtitle { margin-top: 0; }
+    .settings-version {
+      text-align: center;
+      padding: 14px 0 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
     .brand-title {
       font-size: 15px;
       line-height: 1.1;
@@ -1071,7 +1095,10 @@
           </div>
           <div class="brand-copy">
             <div class="brand-title" id="topTitle">MD Reader</div>
-            <div class="brand-subtitle" id="topSubtitle">Leitor de Markdown</div>
+            <div class="brand-details">
+              <span class="app-version" id="headerVersion" aria-label="Versão do aplicativo"></span>
+              <div class="brand-subtitle" id="topSubtitle">Leitor de Markdown</div>
+            </div>
           </div>
         </div>
 
@@ -1220,6 +1247,7 @@
         <button class="danger-btn" id="clearStorageButton" type="button">Apagar todos os dados da aplicação</button>
         <div class="settings-card-desc" style="margin-top:8px">Remove histórico, favoritos e preferências salvas por este leitor neste navegador.</div>
       </div>
+      <div class="settings-version">MD Reader · Versão <span id="settingsVersion"></span></div>
     </div>
   </section>
 
@@ -1312,6 +1340,12 @@
 
   <script>
     (() => {
+      // Single source of truth: bump the app-version meta value for every release.
+      const appVersion = document.querySelector('meta[name="app-version"]').content;
+      document.getElementById('headerVersion').textContent = 'v' + appVersion;
+      document.getElementById('headerVersion').title = 'MD Reader — versão ' + appVersion;
+      document.getElementById('settingsVersion').textContent = appVersion;
+
       const el = {
         fileInput: document.getElementById('fileInput'),
         openMainButton: document.getElementById('openMainButton'),
